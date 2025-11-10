@@ -1,0 +1,9 @@
+.blog_option{
+    min-width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.alert-banner{
+    color: black;
+}

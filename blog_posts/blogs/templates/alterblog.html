@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{title}}{% endblock %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form method="POST">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="id_title" class="form-label">{{ form.title.label }}</label>
+          {{ form.title| add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_content" class="form-label">{{ form.content.label }}</label>
+          {{ form.content|add_class:"form-control" }}
+        </div>
+
+        <div class="form-check mb-3">
+          {{ form.is_published|add_class:"form-check-input" }}
+          <label class="form-check-label" for="id_is_published">{{ form.is_published.label }}</label>
+        </div>
+
+        <button type="submit" class="btn btn-success">Publish Blog</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

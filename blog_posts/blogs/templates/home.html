@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+   <div class="container mt-4">
+    <h2>{{title}}</h2>
+    {% for blog in blogs %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h4 class="card-title">{{ blog.title }}</h4>
+          <h6 class="card-subtitle mb-2 text-muted">By {{ blog.author.username }} on {{ blog.createdAt|date:"M d, Y" }}</h6>
+          <p class="card-text">{{ blog.content|truncatewords:30 }}</p>
+          {% if blog.is_published %}
+            <span class="badge bg-success">Published</span>
+          {% else %}
+            <span class="badge bg-secondary">Draft</span>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p>No blog posts yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
